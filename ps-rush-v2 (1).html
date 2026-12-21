@@ -1,0 +1,970 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>PS-RUSH v2 — 포토샵 단축키 카드 게임</title>
+<link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css" />
+<style>
+  :root {
+    --bg: #F6F7F9;
+    --surface: #FFFFFF;
+    --surface-2: #EEF1F5;
+    --border: #E0E4EA;
+    --text: #1A1D21;
+    --muted: #68707C;
+    --blue: #0077E6;
+    --blue-soft: #EBF4FF;
+    --green: #16A34A;
+    --green-soft: #ECFDF3;
+    --red: #DC2626;
+    --red-soft: #FEF2F2;
+    --amber: #D97706;
+    --shadow: 0 6px 20px rgba(15, 23, 42, 0.06);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    padding: 20px 16px 48px;
+    user-select: none;
+  }
+  .mono {
+    font-family: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, sans-serif;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: -0.01em;
+  }
+  .app { max-width: 980px; margin: 0 auto; }
+
+  /* Header */
+  header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: 16px;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 24px;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    cursor: pointer;
+  }
+  .ps-badge {
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
+    background: #001E36;
+    color: #31A8FF;
+    font-weight: 800;
+    font-size: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 10px rgba(0, 30, 54, 0.18);
+  }
+  .brand-title { font-size: 19px; font-weight: 800; letter-spacing: -0.02em; }
+  .brand-sub { font-size: 12px; color: var(--muted); }
+  .header-right { display: flex; align-items: center; gap: 8px; }
+
+  .btn {
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text);
+    padding: 8px 14px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.15s ease;
+    font-family: inherit;
+  }
+  .btn:hover { background: var(--surface-2); border-color: #CBD2DC; }
+  .btn-primary {
+    background: var(--blue);
+    border-color: var(--blue);
+    color: #FFFFFF;
+  }
+  .btn-primary:hover { background: #0066CC; border-color: #0066CC; }
+  .btn-ghost { background: transparent; border-color: transparent; color: var(--muted); }
+  .btn-ghost:hover { background: var(--surface-2); color: var(--text); }
+
+  .view { display: none; }
+  .view.active { display: block; animation: fadeIn 0.22s ease; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+
+  /* Home */
+  .hero { text-align: center; padding: 14px 8px 26px; }
+  .hero-tag {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    color: var(--blue);
+    background: var(--blue-soft);
+    padding: 5px 12px;
+    border-radius: 999px;
+    margin-bottom: 12px;
+  }
+  .hero h1 { font-size: 32px; font-weight: 800; letter-spacing: -0.03em; margin-bottom: 8px; }
+  .hero p { font-size: 15px; color: var(--muted); max-width: 580px; margin: 0 auto; line-height: 1.6; }
+
+  .part-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 14px;
+  }
+  .part-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 20px;
+    box-shadow: var(--shadow);
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .part-top { display: flex; justify-content: space-between; align-items: center; }
+  .part-num { font-size: 11px; font-weight: 800; color: var(--blue); letter-spacing: 0.05em; text-transform: uppercase; }
+  .part-count { font-size: 11px; color: var(--muted); background: var(--surface-2); padding: 3px 8px; border-radius: 999px; }
+  .part-title { font-size: 18px; font-weight: 800; }
+  .part-desc { font-size: 13px; color: var(--muted); line-height: 1.5; flex: 1; }
+  .part-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 6px; }
+  .step-btn {
+    border: 1px solid var(--border);
+    background: var(--bg);
+    color: var(--text);
+    padding: 10px 8px;
+    border-radius: 10px;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.15s ease;
+    text-align: center;
+    line-height: 1.35;
+  }
+  .step-btn:hover { border-color: var(--blue); background: var(--blue-soft); color: var(--blue); }
+  .step-btn.done { border-color: var(--green); background: var(--green-soft); color: var(--green); }
+  .step-btn small { display: block; font-size: 11px; font-weight: 500; opacity: 0.85; margin-top: 2px; }
+
+  /* Game HUD */
+  .hud {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 12px 18px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 18px;
+    flex-wrap: wrap;
+    gap: 10px;
+    box-shadow: var(--shadow);
+  }
+  .hud-title { font-size: 15px; font-weight: 800; }
+  .hud-sub { font-size: 12px; color: var(--muted); }
+  .hud-stats { display: flex; gap: 18px; align-items: center; }
+  .stat { text-align: right; }
+  .stat-val { font-size: 18px; font-weight: 800; }
+  .stat-lbl { font-size: 11px; color: var(--muted); }
+
+  /* Stage 1: Matching with faint hint */
+  .guide-bar {
+    text-align: center;
+    font-size: 13px;
+    color: var(--muted);
+    margin-bottom: 14px;
+    background: var(--surface);
+    border: 1px dashed #CBD2DC;
+    padding: 10px 14px;
+    border-radius: 10px;
+  }
+  .target-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(175px, 1fr));
+    gap: 12px;
+    margin-bottom: 24px;
+  }
+  .target-slot {
+    background: var(--surface);
+    border: 2px dashed #D0D7E2;
+    border-radius: 14px;
+    padding: 16px 12px;
+    min-height: 118px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: center;
+    text-align: center;
+    cursor: pointer;
+    position: relative;
+    transition: all 0.2s ease;
+  }
+  .target-slot:hover { border-color: var(--blue); background: #F8FBFF; }
+  .target-slot.drag-over {
+    border-color: var(--blue);
+    background: var(--blue-soft);
+    transform: scale(1.03);
+  }
+  .target-slot.matched {
+    border-style: solid;
+    border-color: var(--green);
+    background: var(--green-soft);
+    box-shadow: 0 0 0 4px rgba(22, 163, 74, 0.14);
+    animation: sparklePop 0.55s ease;
+    cursor: default;
+  }
+  .target-slot.wrong {
+    border-color: var(--red);
+    background: var(--red-soft);
+    animation: shake 0.3s ease;
+  }
+  .slot-q { font-size: 14px; font-weight: 800; line-height: 1.35; color: var(--text); }
+  .slot-desc { font-size: 11px; color: var(--muted); margin-top: 4px; }
+  .faint-hint {
+    margin-top: 10px;
+    font-size: 13px;
+    font-weight: 700;
+    padding: 5px 10px;
+    border-radius: 8px;
+    background: var(--surface-2);
+    color: rgba(26, 29, 33, 0.32);
+    letter-spacing: 0.01em;
+    transition: all 0.2s ease;
+  }
+  .target-slot.matched .faint-hint {
+    background: var(--green);
+    color: #FFFFFF;
+    opacity: 1;
+    box-shadow: 0 4px 10px rgba(22, 163, 74, 0.28);
+  }
+
+  /* Sparkle burst */
+  .sparkle {
+    position: absolute;
+    pointer-events: none;
+    font-size: 18px;
+    animation: flySparkle 0.7s ease-out forwards;
+  }
+  @keyframes flySparkle {
+    0% { opacity: 1; transform: translate(0, 0) scale(0.6); }
+    100% { opacity: 0; transform: translate(var(--dx), var(--dy)) scale(1.25); }
+  }
+  @keyframes sparklePop {
+    0% { transform: scale(1); }
+    40% { transform: scale(1.06); }
+    100% { transform: scale(1); }
+  }
+  @keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-6px); }
+    50% { transform: translateX(6px); }
+    75% { transform: translateX(-4px); }
+  }
+
+  /* Hand (Draggable shortcut cards) */
+  .hand-wrap {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 18px;
+    box-shadow: var(--shadow);
+  }
+  .hand-label {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--muted);
+    margin-bottom: 12px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .hand-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    justify-content: center;
+  }
+  .key-card {
+    background: #1A1D21;
+    color: #FFFFFF;
+    border: 2px solid #1A1D21;
+    border-radius: 10px;
+    padding: 10px 16px;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: grab;
+    box-shadow: 0 4px 0 #0A0C0E;
+    transition: all 0.14s ease;
+  }
+  .key-card:hover { transform: translateY(-2px); box-shadow: 0 6px 0 #0A0C0E; }
+  .key-card:active { cursor: grabbing; transform: translateY(1px); box-shadow: 0 2px 0 #0A0C0E; }
+  .key-card.selected {
+    background: var(--blue);
+    border-color: var(--blue);
+    box-shadow: 0 4px 0 #004E99;
+    transform: translateY(-3px);
+  }
+  .key-card.used { display: none; }
+
+  /* Stage 2: Memory Game */
+  .mem-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+    max-width: 800px;
+    margin: 0 auto;
+  }
+  @media (max-width: 600px) {
+    .mem-grid { grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  }
+  .mem-card {
+    aspect-ratio: 4 / 3;
+    perspective: 800px;
+    cursor: pointer;
+  }
+  .mem-inner {
+    width: 100%;
+    height: 100%;
+    position: relative;
+    transform-style: preserve-3d;
+    transition: transform 0.36s cubic-bezier(0.25, 0.8, 0.25, 1);
+  }
+  .mem-card.flipped .mem-inner,
+  .mem-card.matched .mem-inner { transform: rotateY(180deg); }
+  .mem-face {
+    position: absolute;
+    inset: 0;
+    border-radius: 12px;
+    backface-visibility: hidden;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 10px;
+    text-align: center;
+    border: 2px solid var(--border);
+    box-shadow: var(--shadow);
+  }
+  .mem-back {
+    background: linear-gradient(145deg, #1E242B 0%, #2C3540 100%);
+    color: #94A3B8;
+    font-weight: 800;
+    font-size: 20px;
+    border-color: #1E242B;
+  }
+  .mem-back span { font-size: 11px; letter-spacing: 0.08em; margin-top: 2px; color: #31A8FF; }
+  .mem-front {
+    transform: rotateY(180deg);
+    background: var(--surface);
+    color: var(--text);
+  }
+  .mem-front.type-key {
+    background: #14191F;
+    color: #31A8FF;
+    border-color: #14191F;
+    font-size: 15px;
+    font-weight: 800;
+  }
+  .mem-front.type-func {
+    font-size: 14px;
+    font-weight: 800;
+    line-height: 1.35;
+  }
+  .mem-front .mem-badge {
+    font-size: 10px;
+    font-weight: 700;
+    padding: 2px 6px;
+    border-radius: 999px;
+    margin-bottom: 6px;
+  }
+  .type-func .mem-badge { background: var(--blue-soft); color: var(--blue); }
+  .type-key .mem-badge { background: rgba(49, 168, 255, 0.16); color: #7CC8FF; }
+  .mem-card.matched .mem-front {
+    border-color: var(--green);
+    background: var(--green-soft);
+    color: var(--green);
+    box-shadow: 0 0 0 4px rgba(22, 163, 74, 0.14);
+  }
+  .mem-card.matched .mem-front.type-key {
+    background: #0F2E1E;
+    color: #4ADE80;
+    border-color: var(--green);
+  }
+
+  /* Result Modal */
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.48);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    z-index: 100;
+  }
+  .modal-backdrop.active { display: flex; }
+  .modal {
+    background: var(--surface);
+    border-radius: 18px;
+    padding: 32px 26px;
+    max-width: 420px;
+    width: 100%;
+    text-align: center;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.22);
+    animation: fadeIn 0.25s ease;
+  }
+  .modal-icon { font-size: 46px; margin-bottom: 10px; }
+  .modal h2 { font-size: 24px; font-weight: 800; margin-bottom: 6px; }
+  .modal p { font-size: 14px; color: var(--muted); margin-bottom: 20px; line-height: 1.5; }
+  .modal-stats {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-bottom: 22px;
+  }
+  .m-stat { background: var(--bg); padding: 12px; border-radius: 10px; }
+  .m-stat b { font-size: 20px; display: block; }
+  .m-stat span { font-size: 12px; color: var(--muted); }
+  .modal-actions { display: flex; flex-direction: column; gap: 8px; }
+</style>
+</head>
+<body>
+<div class="app">
+  <header>
+    <div class="brand" onclick="goHome()">
+      <div class="ps-badge mono">Ps</div>
+      <div>
+        <div class="brand-title">PS-RUSH v2</div>
+        <div class="brand-sub">포토샵 단축키 단계별 카드 게임</div>
+      </div>
+    </div>
+    <div class="header-right">
+      <button class="btn btn-ghost" id="btnSound" onclick="toggleSound()">🔊 효과음 ON</button>
+      <button class="btn btn-ghost" id="btnHome" onclick="goHome()" style="display:none;">← 파트 선택</button>
+    </div>
+  </header>
+
+  <!-- HOME -->
+  <section id="view-home" class="view active">
+    <div class="hero">
+      <div class="hero-tag">STEP-BY-STEP CARD TRAINER</div>
+      <h1>놀면서 익히는 포토샵 단축키</h1>
+      <p><b>1단계(힌트 매칭)</b>로 눈과 손에 먼저 익히고, <b>2단계(메모리 게임)</b>로 기억을 완성하세요.<br/>마우스 드래그, 클릭, 태블릿 터치 모두 지원합니다.</p>
+    </div>
+    <div class="part-grid" id="partGrid"></div>
+  </section>
+
+  <!-- STAGE 1: MATCHING -->
+  <section id="view-match" class="view">
+    <div class="hud">
+      <div>
+        <div class="hud-title" id="mTitle">Part 1 · 1단계 힌트 매칭</div>
+        <div class="hud-sub">옅은 힌트를 보고 알맞은 단축키 카드를 드래그(또는 클릭)해 올려놓으세요</div>
+      </div>
+      <div class="hud-stats">
+        <div class="stat"><div class="stat-val mono" id="mProgress">0/6</div><div class="stat-lbl">완성</div></div>
+        <div class="stat"><div class="stat-val mono" id="mTime">0s</div><div class="stat-lbl">경과</div></div>
+      </div>
+    </div>
+
+    <div class="guide-bar" id="mGuide">💡 아래 검은색 단축키 카드를 위쪽 점선 칸으로 <b>드래그</b>하거나, 카드를 <b>클릭한 뒤 점선 칸을 클릭</b>해도 됩니다.</div>
+
+    <div class="target-grid" id="targetGrid"></div>
+
+    <div class="hand-wrap">
+      <div class="hand-label">
+        <span>단축키 카드 손패</span>
+        <span id="selectedHint" style="color:var(--blue);">카드를 선택하거나 드래그하세요</span>
+      </div>
+      <div class="hand-grid" id="handGrid"></div>
+    </div>
+  </section>
+
+  <!-- STAGE 2: MEMORY -->
+  <section id="view-memory" class="view">
+    <div class="hud">
+      <div>
+        <div class="hud-title" id="memTitle">Part 1 · 2단계 메모리 게임</div>
+        <div class="hud-sub">기능 카드와 단축키 카드를 2장씩 뒤집어 짝을 맞추세요</div>
+      </div>
+      <div class="hud-stats">
+        <div class="stat"><div class="stat-val mono" id="memPairs">0/6</div><div class="stat-lbl">찾은 짝</div></div>
+        <div class="stat"><div class="stat-val mono" id="memMoves">0</div><div class="stat-lbl">시도 횟수</div></div>
+        <div class="stat"><div class="stat-val mono" id="memTime">0s</div><div class="stat-lbl">경과</div></div>
+      </div>
+    </div>
+
+    <div class="mem-grid" id="memGrid"></div>
+  </section>
+</div>
+
+<!-- CLEAR MODAL -->
+<div class="modal-backdrop" id="clearModal">
+  <div class="modal">
+    <div class="modal-icon">✨</div>
+    <h2 id="modalTitle">클리어!</h2>
+    <p id="modalDesc">모든 단축키 짝을 완벽하게 맞췄습니다.</p>
+    <div class="modal-stats">
+      <div class="m-stat"><b class="mono" id="modalTime">0s</b><span>걸린 시간</span></div>
+      <div class="m-stat"><b class="mono" id="modalExtra">0회</b><span id="modalExtraLbl">시도 횟수</span></div>
+    </div>
+    <div class="modal-actions">
+      <button class="btn btn-primary" id="modalNextBtn" onclick="goNextStep()">2단계 메모리 게임 도전하기 →</button>
+      <button class="btn" onclick="retryCurrent()">다시 하기</button>
+      <button class="btn btn-ghost" onclick="goHome()">파트 선택 화면으로</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const PARTS = [
+  {
+    id: 1, name: '파일 & 화면 제어', desc: '새 문서, 열기, 저장, 확대/축소, 100% 보기, 화면에 맞춰보기',
+    items: [
+      { id:'new', q:'새 문서 만들기', desc:'캔버스 생성', k:'Ctrl + N' },
+      { id:'open', q:'파일 열기', desc:'이미지 불러오기 (영문 O)', k:'Ctrl + O' },
+      { id:'save', q:'저장하기', desc:'수시로 저장', k:'Ctrl + S' },
+      { id:'saveas', q:'다른 이름으로 저장', desc:'JPG/PSD 저장', k:'Ctrl + Shift + S' },
+      { id:'ruler', q:'눈금자 켜기/끄기', desc:'안내선 꺼내기', k:'Ctrl + R' },
+      { id:'zoomin', q:'확대하기', desc:'화면 크게 보기', k:'Ctrl + +' },
+      { id:'zoomout', q:'축소하기', desc:'화면 작게 보기', k:'Ctrl + -' },
+      { id:'zoom100', q:'100% 보기', desc:'실제 크기 보기', k:'Ctrl + 1' },
+      { id:'fit', q:'화면에 맞춰보기', desc:'전체 캔버스 맞춤 (숫자 0)', k:'Ctrl + 0' }
+    ]
+  },
+  {
+    id: 2, name: '선택·복사·되돌리기', desc: '작업 취소, 전체 선택, 선택 해제, 반전, 자유 변형, 복사·붙여넣기',
+    items: [
+      { id:'undo', q:'작업 취소하기', desc:'직전 되돌리기', k:'Ctrl + Z' },
+      { id:'redo', q:'다시 실행하기', desc:'최신 CC 기준', k:'Ctrl + Shift + Z' },
+      { id:'selall', q:'전체 영역 선택하기', desc:'캔버스 전체', k:'Ctrl + A' },
+      { id:'desel', q:'선택 해제하기', desc:'필수 습관!', k:'Ctrl + D' },
+      { id:'invert', q:'선택 영역 반전', desc:'피사체만 남기기', k:'Ctrl + Shift + I' },
+      { id:'transform', q:'자유 변형', desc:'크기·회전 조절', k:'Ctrl + T' },
+      { id:'copy', q:'복사하기', desc:'선택 영역 복사', k:'Ctrl + C' },
+      { id:'paste', q:'붙여넣기', desc:'복사한 영역 붙여넣기', k:'Ctrl + V' }
+    ]
+  },
+  {
+    id: 3, name: '레이어 마스터', desc: '새 레이어, 복제, 그룹, 클리핑 마스크, 병합, 순서 이동',
+    items: [
+      { id:'newl', q:'새 레이어 만들기', desc:'대화상자 표시', k:'Ctrl + Shift + N' },
+      { id:'dup', q:'레이어 복제', desc:'GTQ 최다 사용!', k:'Ctrl + J' },
+      { id:'grp', q:'그룹으로 묶기', desc:'레이어 정리', k:'Ctrl + G' },
+      { id:'clip', q:'클리핑 마스크', desc:'고득점 핵심!', k:'Ctrl + Alt + G' },
+      { id:'merge', q:'아래 레이어와 병합', desc:'레이어 합치기', k:'Ctrl + E' },
+      { id:'top', q:'맨 위로 이동', desc:'최상단 배치', k:'Ctrl + Shift + ]' }
+    ]
+  },
+  {
+    id: 4, name: '채색 & 색상 보정', desc: '전경/배경색 칠하기, 흑백 초기화, 색 바꾸기, 레벨, 색조/채도, 색상 균형',
+    items: [
+      { id:'defcol', q:'전경/배경 흑백 초기화', desc:'마스크 필수', k:'D' },
+      { id:'swapcol', q:'전경/배경색 바꾸기', desc:'마스크 지우고 칠하기', k:'X' },
+      { id:'fillfg', q:'전경색 칠하기', desc:'전경색으로 채우기', k:'Alt + Delete' },
+      { id:'fillbg', q:'배경색 칠하기', desc:'배경색으로 채우기', k:'Ctrl + Delete' },
+      { id:'lvl', q:'레벨 (명암 대비)', desc:'Levels 보정', k:'Ctrl + L' },
+      { id:'hue', q:'색조/채도', desc:'색상·흑백 전환', k:'Ctrl + U' },
+      { id:'bal', q:'색상 균형', desc:'전체 색감 조절', k:'Ctrl + B' }
+    ]
+  },
+  {
+    id: 5, name: '필수 도구(툴) 8종', desc: '이동, 선택, 올가미, 마술봉, 브러시, 도장, 펜, 문자 도구',
+    items: [
+      { id:'tv', q:'이동 도구', desc:'Move Tool', k:'V' },
+      { id:'tm', q:'사각/원형 선택', desc:'Marquee Tool', k:'M' },
+      { id:'tl', q:'올가미 도구', desc:'Lasso Tool', k:'L' },
+      { id:'tw', q:'빠른/자동 선택', desc:'마술봉 도구', k:'W' },
+      { id:'tb', q:'브러시 도구', desc:'Brush Tool', k:'B' },
+      { id:'ts', q:'복제 도장 도구', desc:'Clone Stamp', k:'S' },
+      { id:'tp', q:'펜 도구', desc:'정교한 패스', k:'P' },
+      { id:'tt', q:'문자 도구', desc:'Type Tool', k:'T' }
+    ]
+  }
+];
+
+let soundOn = true;
+let audioCtx = null;
+
+function getAudio() {
+  if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+  if (audioCtx.state === 'suspended') audioCtx.resume();
+  return audioCtx;
+}
+function playTone(freq, type, start, dur, vol = 0.12) {
+  if (!soundOn) return;
+  try {
+    const ctx = getAudio();
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+    osc.type = type;
+    osc.frequency.setValueAtTime(freq, ctx.currentTime + start);
+    gain.gain.setValueAtTime(vol, ctx.currentTime + start);
+    gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + start + dur);
+    osc.connect(gain);
+    gain.connect(ctx.destination);
+    osc.start(ctx.currentTime + start);
+    osc.stop(ctx.currentTime + start + dur);
+  } catch (e) {}
+}
+function sfxSparkle() {
+  playTone(659.25, 'sine', 0, 0.18, 0.12);
+  playTone(880, 'sine', 0.06, 0.22, 0.12);
+  playTone(1318.5, 'triangle', 0.12, 0.32, 0.10);
+}
+function sfxWrong() {
+  playTone(190, 'sawtooth', 0, 0.16, 0.08);
+  playTone(150, 'sawtooth', 0.1, 0.2, 0.08);
+}
+function sfxFlip() {
+  playTone(420, 'sine', 0, 0.06, 0.06);
+}
+function sfxClear() {
+  [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => playTone(f, 'triangle', i * 0.08, 0.35, 0.11));
+}
+function toggleSound() {
+  soundOn = !soundOn;
+  document.getElementById('btnSound').textContent = soundOn ? '🔊 효과음 ON' : '🔇 효과음 OFF';
+}
+
+function getProg() {
+  try { return JSON.parse(localStorage.getItem('ps_rush_v2') || '{}'); } catch { return {}; }
+}
+function setProg(key) {
+  const p = getProg();
+  p[key] = true;
+  localStorage.setItem('ps_rush_v2', JSON.stringify(p));
+}
+
+function shuffle(arr) {
+  const a = [...arr];
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+function renderHome() {
+  const p = getProg();
+  document.getElementById('partGrid').innerHTML = PARTS.map(part => `
+    <div class="part-card">
+      <div class="part-top">
+        <span class="part-num">PART ${part.id}</span>
+        <span class="part-count">${part.items.length}개 단축키</span>
+      </div>
+      <div class="part-title">${part.name}</div>
+      <div class="part-desc">${part.desc}</div>
+      <div class="part-actions">
+        <button class="step-btn ${p[part.id+'_1'] ? 'done' : ''}" onclick="startMatch(${part.id})">
+          1단계 · 힌트 매칭
+          <small>${p[part.id+'_1'] ? '✓ 완료' : '드래그/클릭'}</small>
+        </button>
+        <button class="step-btn ${p[part.id+'_2'] ? 'done' : ''}" onclick="startMemory(${part.id})">
+          2단계 · 메모리 게임
+          <small>${p[part.id+'_2'] ? '✓ 완료' : '짝 맞추기'}</small>
+        </button>
+      </div>
+    </div>
+  `).join('');
+}
+
+let curPartId = 1;
+let curMode = 1;
+let timerId = null;
+let elapsedSec = 0;
+
+function showView(id) {
+  document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+  document.getElementById('view-' + id).classList.add('active');
+  document.getElementById('btnHome').style.display = id === 'home' ? 'none' : 'inline-block';
+}
+function stopTimer() { if (timerId) { clearInterval(timerId); timerId = null; } }
+function startTimer(elId) {
+  stopTimer();
+  elapsedSec = 0;
+  document.getElementById(elId).textContent = '0s';
+  timerId = setInterval(() => {
+    elapsedSec++;
+    document.getElementById(elId).textContent = elapsedSec + 's';
+  }, 1000);
+}
+function goHome() {
+  stopTimer();
+  document.getElementById('clearModal').classList.remove('active');
+  renderHome();
+  showView('home');
+}
+
+/* ==================== STAGE 1: MATCHING ==================== */
+let selectedKeyId = null;
+let matchedCount = 0;
+let wrongMatchCount = 0;
+
+function startMatch(partId) {
+  curPartId = partId;
+  curMode = 1;
+  selectedKeyId = null;
+  matchedCount = 0;
+  wrongMatchCount = 0;
+  const part = PARTS.find(p => p.id === partId);
+  document.getElementById('mTitle').textContent = `Part ${part.id} ${part.name} · 1단계 힌트 매칭`;
+  document.getElementById('mProgress').textContent = `0/${part.items.length}`;
+  document.getElementById('selectedHint').textContent = '카드를 선택하거나 드래그하세요';
+
+  const tGrid = document.getElementById('targetGrid');
+  tGrid.innerHTML = part.items.map(item => `
+    <div class="target-slot" data-id="${item.id}"
+         ondragover="onSlotDragOver(event)"
+         ondragleave="onSlotDragLeave(event)"
+         ondrop="onSlotDrop(event, '${item.id}')"
+         onclick="onSlotClick('${item.id}')">
+      <div>
+        <div class="slot-q">${item.q}</div>
+        <div class="slot-desc">${item.desc}</div>
+      </div>
+      <div class="faint-hint mono">${item.k}</div>
+    </div>
+  `).join('');
+
+  const hGrid = document.getElementById('handGrid');
+  hGrid.innerHTML = shuffle(part.items).map(item => `
+    <button class="key-card mono" draggable="true" data-id="${item.id}"
+            ondragstart="onCardDragStart(event, '${item.id}')"
+            onclick="onCardClick('${item.id}')">${item.k}</button>
+  `).join('');
+
+  showView('match');
+  startTimer('mTime');
+}
+
+function onCardDragStart(e, id) {
+  selectedKeyId = id;
+  e.dataTransfer.setData('text/plain', id);
+  highlightCard(id);
+}
+function onCardClick(id) {
+  if (selectedKeyId === id) {
+    selectedKeyId = null;
+    highlightCard(null);
+  } else {
+    selectedKeyId = id;
+    highlightCard(id);
+    sfxFlip();
+  }
+}
+function highlightCard(id) {
+  document.querySelectorAll('.key-card').forEach(c => {
+    c.classList.toggle('selected', c.dataset.id === id);
+  });
+  const el = document.getElementById('selectedHint');
+  if (id) {
+    const part = PARTS.find(p => p.id === curPartId);
+    const it = part.items.find(x => x.id === id);
+    el.textContent = `선택됨: ${it.k} → 위쪽 알맞은 칸을 클릭하세요`;
+  } else {
+    el.textContent = '카드를 선택하거나 드래그하세요';
+  }
+}
+
+function onSlotDragOver(e) {
+  e.preventDefault();
+  if (!e.currentTarget.classList.contains('matched')) {
+    e.currentTarget.classList.add('drag-over');
+  }
+}
+function onSlotDragLeave(e) {
+  e.currentTarget.classList.remove('drag-over');
+}
+function onSlotDrop(e, slotId) {
+  e.preventDefault();
+  e.currentTarget.classList.remove('drag-over');
+  const cardId = e.dataTransfer.getData('text/plain') || selectedKeyId;
+  if (cardId) attemptMatch(slotId, cardId);
+}
+function onSlotClick(slotId) {
+  if (!selectedKeyId) return;
+  attemptMatch(slotId, selectedKeyId);
+}
+
+function spawnSparkles(el) {
+  const icons = ['✨', '⭐', '💫', '✨'];
+  for (let i = 0; i < 6; i++) {
+    const s = document.createElement('span');
+    s.className = 'sparkle';
+    s.textContent = icons[i % icons.length];
+    const angle = (Math.PI * 2 * i) / 6;
+    const dist = 42 + Math.random() * 24;
+    s.style.left = '50%';
+    s.style.top = '50%';
+    s.style.setProperty('--dx', `${Math.cos(angle) * dist}px`);
+    s.style.setProperty('--dy', `${Math.sin(angle) * dist}px`);
+    el.appendChild(s);
+    setTimeout(() => s.remove(), 750);
+  }
+}
+
+function attemptMatch(slotId, cardId) {
+  const slot = document.querySelector(`.target-slot[data-id="${slotId}"]`);
+  if (!slot || slot.classList.contains('matched')) return;
+
+  if (slotId === cardId) {
+    sfxSparkle();
+    slot.classList.add('matched');
+    spawnSparkles(slot);
+    const card = document.querySelector(`.key-card[data-id="${cardId}"]`);
+    if (card) card.classList.add('used');
+    selectedKeyId = null;
+    highlightCard(null);
+    matchedCount++;
+    const part = PARTS.find(p => p.id === curPartId);
+    document.getElementById('mProgress').textContent = `${matchedCount}/${part.items.length}`;
+
+    if (matchedCount === part.items.length) {
+      stopTimer();
+      setProg(curPartId + '_1');
+      setTimeout(() => {
+        sfxClear();
+        showModal('1단계 매칭 클리어! ✨', `Part ${part.id} (${part.name})의 단축키를 모두 연결했습니다.`, `${elapsedSec}s`, `${wrongMatchCount}회`, '실수 횟수', '2단계 메모리 게임 도전하기 →');
+      }, 450);
+    }
+  } else {
+    sfxWrong();
+    wrongMatchCount++;
+    slot.classList.add('wrong');
+    setTimeout(() => slot.classList.remove('wrong'), 350);
+  }
+}
+
+/* ==================== STAGE 2: MEMORY ==================== */
+let memFlipped = [];
+let memLock = false;
+let memPairs = 0;
+let memMoves = 0;
+let memTotal = 0;
+
+function startMemory(partId) {
+  curPartId = partId;
+  curMode = 2;
+  memFlipped = [];
+  memLock = false;
+  memPairs = 0;
+  memMoves = 0;
+  const part = PARTS.find(p => p.id === partId);
+  memTotal = part.items.length;
+
+  document.getElementById('memTitle').textContent = `Part ${part.id} ${part.name} · 2단계 메모리 게임`;
+  document.getElementById('memPairs').textContent = `0/${memTotal}`;
+  document.getElementById('memMoves').textContent = '0';
+
+  const cards = [];
+  part.items.forEach(item => {
+    cards.push({ pairId: item.id, type: 'func', label: item.q, badge: '기능' });
+    cards.push({ pairId: item.id, type: 'key', label: item.k, badge: '단축키' });
+  });
+
+  const grid = document.getElementById('memGrid');
+  grid.innerHTML = shuffle(cards).map((c, idx) => `
+    <div class="mem-card" data-idx="${idx}" data-pair="${c.pairId}" onclick="flipMemCard(this)">
+      <div class="mem-inner">
+        <div class="mem-face mem-back mono">Ps<span>CARD</span></div>
+        <div class="mem-face mem-front type-${c.type}">
+          <div class="mem-badge">${c.badge}</div>
+          <div>${c.label}</div>
+        </div>
+      </div>
+    </div>
+  `).join('');
+
+  showView('memory');
+  startTimer('memTime');
+}
+
+function flipMemCard(el) {
+  if (memLock || el.classList.contains('flipped') || el.classList.contains('matched')) return;
+  sfxFlip();
+  el.classList.add('flipped');
+  memFlipped.push(el);
+
+  if (memFlipped.length === 2) {
+    memLock = true;
+    memMoves++;
+    document.getElementById('memMoves').textContent = memMoves;
+    const [a, b] = memFlipped;
+
+    if (a.dataset.pair === b.dataset.pair) {
+      setTimeout(() => {
+        sfxSparkle();
+        a.classList.add('matched');
+        b.classList.add('matched');
+        memPairs++;
+        document.getElementById('memPairs').textContent = `${memPairs}/${memTotal}`;
+        memFlipped = [];
+        memLock = false;
+
+        if (memPairs === memTotal) {
+          stopTimer();
+          setProg(curPartId + '_2');
+          const part = PARTS.find(p => p.id === curPartId);
+          setTimeout(() => {
+            sfxClear();
+            const hasNextPart = curPartId < PARTS.length;
+            showModal(
+              '2단계 메모리 클리어! 🎉',
+              `Part ${part.id} (${part.name})의 모든 단축키 짝을 기억해 냈습니다!`,
+              `${elapsedSec}s`,
+              `${memMoves}회`,
+              '시도 횟수',
+              hasNextPart ? `다음 파트(Part ${curPartId+1}) 1단계 시작 →` : '파트 선택 화면으로 돌아가기'
+            );
+          }, 420);
+        }
+      }, 280);
+    } else {
+      setTimeout(() => {
+        sfxWrong();
+        a.classList.remove('flipped');
+        b.classList.remove('flipped');
+        memFlipped = [];
+        memLock = false;
+      }, 780);
+    }
+  }
+}
+
+/* ==================== MODAL ==================== */
+function showModal(title, desc, timeStr, extraVal, extraLbl, nextBtnText) {
+  document.getElementById('modalTitle').textContent = title;
+  document.getElementById('modalDesc').textContent = desc;
+  document.getElementById('modalTime').textContent = timeStr;
+  document.getElementById('modalExtra').textContent = extraVal;
+  document.getElementById('modalExtraLbl').textContent = extraLbl;
+  document.getElementById('modalNextBtn').textContent = nextBtnText;
+  document.getElementById('clearModal').classList.add('active');
+}
+function retryCurrent() {
+  document.getElementById('clearModal').classList.remove('active');
+  if (curMode === 1) startMatch(curPartId);
+  else startMemory(curPartId);
+}
+function goNextStep() {
+  document.getElementById('clearModal').classList.remove('active');
+  if (curMode === 1) {
+    startMemory(curPartId);
+  } else if (curPartId < PARTS.length) {
+    startMatch(curPartId + 1);
+  } else {
+    goHome();
+  }
+}
+
+renderHome();
+</script>
+</body>
+</html>
